@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The dotnet new package: `dotnet pack` here, then `dotnet new install <the .nupkg>` (or `dotnet new install ./template`
+       from the repository root). Version: the template's own, independent of the plug-ins it makes. -->
+  <PropertyGroup>
+    <PackageType>Template</PackageType>
+    <PackageId>IceSuite.Jellyfin.Templates</PackageId>
+    <Version>0.1.0-alpha.1</Version>
+    <Title>IceSuite Jellyfin plug-in template</Title>
+    <Authors>IceSuite</Authors>
+    <Description>dotnet new icesuite-jellyfin-plugin: an IceSuite plug-in for Jellyfin 12.x on .NET 10.</Description>
+    <PackageTags>dotnet-new;templates;jellyfin;icesuite</PackageTags>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="content/**/*" Exclude="content/**/bin/**;content/**/obj/**;content/**/TestResults/**;content/.cache/**" />
+    <Compile Remove="**/*" />
+  </ItemGroup>
+</Project>

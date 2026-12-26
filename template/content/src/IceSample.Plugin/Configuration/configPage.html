@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>IceSample</title>
+</head>
+<body>
+    <div id="IceSampleConfigPage" data-role="page" class="page type-interior pluginConfigurationPage icesuite-page"
+         data-require="emby-input,emby-button,emby-checkbox">
+        <style>
+            /* IceSuite look on Jellyfin's own dashboard components (brand tokens: glacier). */
+            .icesuite-page { --ice-flame: #14B8F5; --ice-ice: #2DD7FF; --ice-frost: #80E5FF; --ice-abyss: #03202B; }
+            .icesuite-page .icesuite-head { display: flex; align-items: center; gap: .75em; border-bottom: 2px solid var(--ice-flame); padding-bottom: .5em; margin-bottom: 1.5em; }
+            .icesuite-page .icesuite-mark { width: 1.6em; height: 1.6em; border-radius: .35em; background: linear-gradient(135deg, var(--ice-frost), var(--ice-flame)); }
+            .icesuite-page .icesuite-head h2 { margin: 0; }
+            .icesuite-page .raised.button-submit { background: var(--ice-flame); color: var(--ice-abyss); }
+            .icesuite-page .icesuite-error { color: #ff6b6b; min-height: 1.2em; margin: .25em 0 0; }
+            .icesuite-page .icesuite-status { border-left: 4px solid var(--ice-ice); padding: .5em 1em; margin-top: 1em; background: rgba(20, 184, 245, .08); }
+            .icesuite-page .icesuite-status[data-ok="false"] { border-left-color: #ffb020; background: rgba(255, 176, 32, .08); }
+        </style>
+        <div data-role="content">
+            <div class="content-primary">
+                <div class="icesuite-head">
+                    <span class="icesuite-mark" aria-hidden="true"></span>
+                    <h2 class="sectionTitle">IceSample</h2>
+                </div>
+                <form id="IceSampleConfigForm" novalidate>
+                    <h3>Companion container</h3>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="url" id="CompanionUrl" label="Companion address" autocomplete="off" />
+                        <div class="fieldDescription">https:// address, or http:// for this machine or a container name on a private network (such as http://icesample-companion:8080). Leave empty for none.</div>
+                        <p class="icesuite-error" id="CompanionUrlError" role="alert"></p>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="password" id="CompanionToken" label="Companion token" autocomplete="new-password" />
+                        <div class="fieldDescription" id="CompanionTokenHint">Sent to the companion as a bearer token.</div>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="ClearToken" />
+                            <span>Remove the saved token</span>
+                        </label>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="ExpectedCompanionVersion" label="Expected companion version" />
+                        <div class="fieldDescription">X.Y.Z. Leave empty to expect the plug-in's own version. Major and minor must match.</div>
+                        <p class="icesuite-error" id="ExpectedCompanionVersionError" role="alert"></p>
+                    </div>
+                    <h3>Cache</h3>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="CacheDays" min="1" max="365" label="Keep cache files for (days)" />
+                        <p class="icesuite-error" id="CacheDaysError" role="alert"></p>
+                    </div>
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span>Save</span></button>
+                        <button is="emby-button" type="button" id="CheckCompanion" class="raised block emby-button"><span>Check companion</span></button>
+                    </div>
+                    <div class="icesuite-status" id="CompanionStatus" hidden></div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            (function () {
+                var pluginId = '89b5dbbc-44f1-4d51-ad64-fc7716807ade';
+                var page = document.querySelector('#IceSampleConfigPage');
+                var form = page.querySelector('#IceSampleConfigForm');
+                var savedToken = '';
+
+                function el(id) { return page.querySelector('#' + id); }
+
+                // Same rules as ConfigurationValidator.cs; the server checks again when saving.
+                function checkUrl(value) {
+                    if (!value) { return ''; }
+                    var u;
+                    try { u = new URL(value); } catch (e) { return 'The companion address must be a full address, such as https://companion.example.test.'; }
+                    if (u.username || u.password || u.search || u.hash) { return "The companion address can't carry a user name, password, query or fragment; put the token in its own field."; }
+                    if (u.protocol === 'https:') { return ''; }
+                    var host = u.hostname.replace(/^\[|\]$/g, '');
+                    var loopback = host === 'localhost' || host === '::1' || /^127\./.test(host);
+                    var singleLabel = host.indexOf('.') < 0 && host.indexOf(':') < 0;
+                    if (u.protocol === 'http:' && (loopback || singleLabel)) { return ''; }
+                    return u.protocol === 'http:'
+                        ? 'The companion address must use https://, unless it is this machine or a container name on a private network.'
+                        : 'The companion address must use https://.';
+                }
+
+                function validate() {
+                    var errors = {
+                        CompanionUrl: checkUrl(el('CompanionUrl').value.trim()),
+                        ExpectedCompanionVersion: '',
+                        CacheDays: ''
+                    };
+                    var v = el('ExpectedCompanionVersion').value.trim();
+                    if (v && !/^v?\d{1,9}\.\d{1,9}\.\d{1,9}(\.\d{1,9})?([-+][0-9A-Za-z.+-]*)?$/.test(v)) {
+                        errors.ExpectedCompanionVersion = 'The expected companion version must look like 1.2.3.';
+                    }
+                    var d = parseInt(el('CacheDays').value, 10);
+                    if (!(d >= 1 && d <= 365)) { errors.CacheDays = 'Cache days must be between 1 and 365.'; }
+                    var ok = true;
+                    Object.keys(errors).forEach(function (k) {
+                        el(k + 'Error').textContent = errors[k];
+                        if (errors[k]) { ok = false; }
+                    });
+                    return ok;
+                }
+
+                function showStatus(status) {
+                    var box = el('CompanionStatus');
+                    box.hidden = false;
+                    box.dataset.ok = status.Ok ? 'true' : 'false';
+                    box.textContent = status.Message;
+                }
+
+                page.addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        savedToken = config.CompanionToken || '';
+                        el('CompanionUrl').value = config.CompanionUrl || '';
+                        el('CompanionToken').value = '';
+                        el('ClearToken').checked = false;
+                        el('CompanionTokenHint').textContent = savedToken
+                            ? 'A token is saved. Leave empty to keep it.'
+                            : 'Sent to the companion as a bearer token.';
+                        el('ExpectedCompanionVersion').value = config.ExpectedCompanionVersion || '';
+                        el('CacheDays').value = config.CacheDays;
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    if (!validate()) { return false; }
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        var typed = el('CompanionToken').value;
+                        config.CompanionUrl = el('CompanionUrl').value.trim();
+                        config.CompanionToken = el('ClearToken').checked ? '' : (typed || savedToken);
+                        config.ExpectedCompanionVersion = el('ExpectedCompanionVersion').value.trim();
+                        config.CacheDays = parseInt(el('CacheDays').value, 10);
+                        ApiClient.updatePluginConfiguration(pluginId, config).then(function (result) {
+                            savedToken = config.CompanionToken;
+                            el('CompanionToken').value = '';
+                            el('ClearToken').checked = false;
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                        }, function () {
+                            Dashboard.hideLoadingMsg();
+                            Dashboard.alert('The settings were not saved: the server refused them.');
+                        });
+                    });
+                    return false;
+                });
+
+                el('CheckCompanion').addEventListener('click', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getJSON(ApiClient.getUrl('IceSample/Companion')).then(function (status) {
+                        Dashboard.hideLoadingMsg();
+                        showStatus(status);
+                    }, function () {
+                        Dashboard.hideLoadingMsg();
+                        showStatus({ Ok: false, Message: 'The check failed. Save the settings first, and sign in as an administrator.' });
+                    });
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# The plug-in's CI: tests, then icesuite-release's reusable build (zip with meta.json and checksums), then an install
+# test on a real Jellyfin 12 server from a throwaway channel. Publishing to the test channel is icesuite-release's
+# publish-jellyfin, run by its central publisher (see icesuite-release's docs/PUBLISHING.md).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet test
+      - id: v
+        name: Version (Directory.Build.props, IceSuiteVersion)
+        run: echo "version=$(sed -n 's:.*<IceSuiteVersion[^>]*>\(.*\)</IceSuiteVersion>.*:\1:p' Directory.Build.props)" >>"$GITHUB_OUTPUT"
+
+  plugin:
+    needs: test
+    uses: Stealthx3/icesuite-release/.github/workflows/jellyfin-plugin.yml@main
+    with:
+      project: src/IceSample.Plugin
+      name: IceSample
+      slug: icesample
+      guid: 89b5dbbc-44f1-4d51-ad64-fc7716807ade
+      version: ${{ needs.test.outputs.version }}
+      description: An IceSuite plug-in for Jellyfin 12.
+
+  install:
+    needs: [test, plugin]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: Stealthx3/icesuite-release
+          path: icesuite-release
+      - uses: actions/download-artifact@v5
+        with:
+          name: jellyfin-plugin
+          path: dist
+      - name: Install on Jellyfin 12 from a throwaway channel
+        run: icesuite-release/tools/test-jellyfin-install.sh "dist/${{ needs.plugin.outputs.zip }}" "${{ needs.test.outputs.version }}" 89b5dbbc-44f1-4d51-ad64-fc7716807ade IceSample

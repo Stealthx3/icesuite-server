@@ -25,3 +25,7 @@ of 16 Dec 2026: no approval questions), with the owner's veto open.
 ### P0 (26 Dec 2026)
 - Repository created locally on `p0/repository`; standards vendored (PII v1.1, Repo Structure v1.1, Token Usage v1.3,
   VM Lab v1.4); devkit 1.2.0 pinned. Creating `Stealthx3/icesuite-server` is the owner's: parked in the sitting queue.
+
+### P1 (26 Dec 2026)
+- Template written on `p1/template`. `template/test-template.sh` passes in the official SDK 10 container: pack,
+  install, make `IceProbe`, 47/47 tests, version mapping (alpha, beta, and three refused forms), publish.

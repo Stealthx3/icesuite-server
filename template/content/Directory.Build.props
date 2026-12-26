@@ -1,0 +1,36 @@
+<Project>
+  <!--
+    The plug-in's version, written the way icesuite-release writes it: X.Y.Z-alpha.N or X.Y.Z-beta.N (N from 1 to 99).
+    Jellyfin needs four parts, so it is mapped as publish-jellyfin maps it: alpha N -> X.Y.Z.N, beta N -> X.Y.Z.(100+N).
+    Override on the command line with -p:IceSuiteVersion=...; icesuite-release's jellyfin-plugin.yml sets Version itself.
+  -->
+  <PropertyGroup>
+    <IceSuiteVersion Condition="'$(IceSuiteVersion)' == ''">0.1.0-alpha.1</IceSuiteVersion>
+    <_IceCore>$([System.Text.RegularExpressions.Regex]::Match($(IceSuiteVersion), '^\d+\.\d+\.\d+(?=-(alpha|beta)\.\d{1,2}$)').Value)</_IceCore>
+    <_IceChannel>$([System.Text.RegularExpressions.Regex]::Match($(IceSuiteVersion), '(?&lt;=-)(alpha|beta)(?=\.\d{1,2}$)').Value)</_IceChannel>
+    <_IceN>$([System.Text.RegularExpressions.Regex]::Match($(IceSuiteVersion), '(?&lt;=-(alpha|beta)\.)\d{1,2}$').Value)</_IceN>
+    <_IceFourth Condition="'$(_IceChannel)' == 'alpha'">$([MSBuild]::Add($(_IceN), 0))</_IceFourth>
+    <_IceFourth Condition="'$(_IceChannel)' == 'beta'">$([MSBuild]::Add($(_IceN), 100))</_IceFourth>
+    <IcePluginVersion Condition="'$(_IceFourth)' != ''">$(_IceCore).$(_IceFourth)</IcePluginVersion>
+    <Version Condition="'$(IcePluginVersion)' != ''">$(IcePluginVersion)</Version>
+    <AssemblyVersion Condition="'$(IcePluginVersion)' != ''">$(IcePluginVersion)</AssemblyVersion>
+    <FileVersion Condition="'$(IcePluginVersion)' != ''">$(IcePluginVersion)</FileVersion>
+    <InformationalVersion>$(IceSuiteVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <Target Name="IceSuiteCheckVersion" BeforeTargets="Build">
+    <Error Condition="'$(IcePluginVersion)' == ''"
+           Text="IceSuiteVersion '$(IceSuiteVersion)' must be X.Y.Z-alpha.N or X.Y.Z-beta.N with N from 1 to 99 (icesuite-release's scheme)." />
+    <Error Condition="'$(_IceN)' == '0' Or '$(_IceN)' == '00'"
+           Text="IceSuiteVersion '$(IceSuiteVersion)': the pre-release number must be 1 to 99." />
+  </Target>
+</Project>

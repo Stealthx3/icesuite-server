@@ -13,13 +13,13 @@ weeks are forecasts. This repository holds the public part: the Jellyfin plug-in
 Gate: CI runs in the public repository, and the private repository refuses a push to any GitHub remote.
 
 ## P1 Plug-in template
-- [ ] `dotnet new icesuite-jellyfin-plugin -n IceSomething`: a plug-in for Jellyfin 12.x on .NET 10
-- [ ] Plug-in skeleton and manifest: plug-in class, configuration, target ABI 12.0.0.0, icesuite-release's version scheme
-- [ ] Admin configuration page in the IceSuite look, with validation (HTTPS-only addresses)
-- [ ] REST controller behind Jellyfin's authorization policies: one user endpoint, one administrator endpoint
-- [ ] Companion-container link: address, token, expected version; health and version calls; mismatch warning
-- [ ] Scheduled task example (cache expiry)
-- [ ] Unit tests in the template, and a template test that makes, builds and tests a fresh plug-in
+- [x] `dotnet new icesuite-jellyfin-plugin -n IceSomething`: a plug-in for Jellyfin 12.x on .NET 10
+- [x] Plug-in skeleton and manifest: plug-in class, configuration, target ABI 12.0.0.0, icesuite-release's version scheme
+- [x] Admin configuration page in the IceSuite look, with validation (HTTPS-only addresses)
+- [x] REST controller behind Jellyfin's authorization policies: one user endpoint, one administrator endpoint
+- [x] Companion-container link: address, token, expected version; health and version calls; mismatch warning
+- [x] Scheduled task example (cache expiry)
+- [x] Unit tests in the template, and a template test that makes, builds and tests a fresh plug-in
 - [ ] Gate in the lab: a plug-in made from the template installs on a Jellyfin 12 test server from the test channel,
       saves its settings, and refuses its admin endpoint to an ordinary user
 
