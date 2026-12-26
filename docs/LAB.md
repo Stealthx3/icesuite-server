@@ -13,7 +13,10 @@ Every IceSuite guest counts toward the host's limit of three. Shut down anything
 
 ## Commands
 - Unit and template tests (host, no services): `template/test-template.sh` (uses `scripts/dotnet.sh`).
-- P1 gate: `lab/p1-gate.sh` (see the script's header).
+- P1 gate: `ICESUITE_DEVKIT=<icesuite-devkit> node <icesuite-lab>/bin/labkit.mjs matrix lab-matrix.json` (holds jf12;
+  runs `lab/p1-gate.sh`).
 
 ## Log
-- 2026-12-26: repository created; no guest yet.
+- 2026-12-26: repository created. P1 gate on the shared server guest: 15/15 (`docs/lab/EVIDENCE-2026-12-26.md`).
+  The server guest was off before the run and was shut down after it. Quirks: labkit's server commands need
+  `ICESUITE_ROOT` set to the icesuite-lab checkout; the matrix runs host entries from the matrix file's folder.

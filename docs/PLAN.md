@@ -20,7 +20,7 @@ Gate: CI runs in the public repository, and the private repository refuses a pus
 - [x] Companion-container link: address, token, expected version; health and version calls; mismatch warning
 - [x] Scheduled task example (cache expiry)
 - [x] Unit tests in the template, and a template test that makes, builds and tests a fresh plug-in
-- [ ] Gate in the lab: a plug-in made from the template installs on a Jellyfin 12 test server from the test channel,
+- [x] Gate in the lab (26 Dec, 15/15, `docs/lab/EVIDENCE-2026-12-26.md`): a plug-in made from the template installs on a Jellyfin 12 test server from the test channel,
       saves its settings, and refuses its admin endpoint to an ordinary user
 
 ## P2 SSO fork (done in `icesuite-jellyfin-sso`)

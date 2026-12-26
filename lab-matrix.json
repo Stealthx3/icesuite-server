@@ -1,0 +1,8 @@
+{
+ "_comment": "icesuite-server's lab tests for `labkit matrix lab-matrix.json` (docs/LAB.md). The P1 gate holds the shared server guest's Jellyfin 12 (jf12) while it runs, so no other test uses it meanwhile.",
+ "groups": {
+  "p1": [
+   {"name": "p1-gate", "run": "lab/p1-gate.sh", "where": "host", "timeout": 1800, "devices": ["jf12"]}
+  ]
+ }
+}
