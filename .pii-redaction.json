@@ -1,0 +1,16 @@
+{
+  "publicIdentity": {
+    "name": "Stealthx3",
+    "handle": "Stealthx3",
+    "email": "6005279+Stealthx3@users.noreply.github.com"
+  },
+  "allow": [
+    "0.1.0.1", "0.1.0.104", "1.2.3.104", "1.2.3.99",
+    "secret@companion.example.test"
+  ],
+  "allowReasons": {
+    "0.1.0.1, 0.1.0.104, 1.2.3.104, 1.2.3.99": "Four-part Jellyfin plug-in version numbers (the version mapping, its tests and the README mockup), not IP addresses.",
+    "secret@companion.example.test": "A test input with a user name and password in an address on the reserved example.test domain, which the validator must refuse; not an email."
+  },
+  "skip": []
+}

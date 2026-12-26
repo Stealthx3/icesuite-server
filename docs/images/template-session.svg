@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="240" viewBox="0 0 880 240" role="img" aria-label="Mockup: a terminal making, testing and publishing a plug-in from the template">
+<rect width="880" height="240" rx="10" fill="#03202B"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f56"/><circle cx="42" cy="20" r="6" fill="#ffbd2e"/><circle cx="62" cy="20" r="6" fill="#27c93f"/>
+<g font-family="DejaVu Sans Mono, monospace" font-size="15">
+<text x="24" y="60" fill="#2DD7FF">$ <tspan fill="#FFFFFF">dotnet new icesuite-jellyfin-plugin -n IceSomething</tspan></text>
+<text x="24" y="90" fill="#80E5FF">The template "IceSuite Jellyfin 12 plug-in" was created successfully.</text>
+<text x="24" y="120" fill="#2DD7FF">$ <tspan fill="#FFFFFF">cd IceSomething &amp;&amp; dotnet test</tspan></text>
+<text x="24" y="150" fill="#80E5FF">Test run summary: Passed!  total: 47  failed: 0</text>
+<text x="24" y="180" fill="#2DD7FF">$ <tspan fill="#FFFFFF">dotnet publish src/IceSomething.Plugin -c Release -o dist</tspan></text>
+<text x="24" y="210" fill="#80E5FF">IceSomething.Plugin -&gt; dist/  (version 0.1.0-alpha.1 → 0.1.0.1, targetAbi 12.0.0.0)</text>
+</g></svg>

@@ -1,0 +1,19 @@
+# Local-only
+CLAUDE.local.md
+docs/LAB.local.md
+.cache/
+
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+*.nupkg
+/artifacts/
+/dist/
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,27 @@
+# Decision & action log
+
+Owner decisions are marked **owner**. Everything else is a reversible choice made on a recommendation (owner's rule
+of 16 Dec 2026: no approval questions), with the owner's veto open.
+
+## Decisions
+
+| # | Date | Decision | By | Why |
+| --- | --- | --- | --- | --- |
+| D1 | 2026-11-29 | Nginx with a certbot container; the deployment private, beside the Keycloak theme, never on GitHub, guarded by the same pre-push hook | **owner** | Component plan, Decisions |
+| D2 | 2026-11-29 | The template is public under GPL-3.0; the private deployment carries GPL-3.0 on file | **owner** | Component plan, Decisions |
+| D3 | 2026-11-29 | All Jellyfin add-ons target 12.x only | **owner** | Master plan |
+| D4 | 2026-12-26 | Repository layout: the `dotnet new` package in `template/`, its content in `template/content/`, buildable as it stands (sourceName `IceSample`) | session | CI can build and pack the content itself with icesuite-release's reusable workflow, and the template test makes a fresh plug-in from the same files |
+| D5 | 2026-12-26 | SpecialFeatures' source isn't in the workspace (the plan described it from its project notes, and no copy was found in the IceFin folders). The skeleton, settings page and controller are written fresh for Jellyfin 12 in SpecialFeatures' shape (plug-in class with an embedded dashboard page, REST controller, manifest), checked against the SSO fork's Jellyfin 12 code | session | Nothing to harvest on disk; the plan's parts list is the spec. If the owner has the source, a later pass can compare |
+| D6 | 2026-12-26 | Companion addresses must be `https://`; `http://` is accepted only for loopback hosts and single-label hosts (a Compose service name on a private network, such as `http://icetube-sidecar:8080`) | session | The plan asks for HTTPS-only addresses; a companion beside Jellyfin on a private Compose network has no certificate |
+| D7 | 2026-12-26 | Plug-in and companion versions match when major and minor are equal; a patch or pre-release difference is not a mismatch | session | Patch releases of either side stay compatible; the settings page warns on a real mismatch |
+| D8 | 2026-12-26 | The companion contract: `GET /health` answers 2xx when ready; `GET /version` answers `{"version": "X.Y.Z"}`; the token goes as `Authorization: Bearer` | session | Smallest contract both IceTube's sidecar and IceTune can serve |
+| D9 | 2026-12-26 | Plug-in versions are written as icesuite-release's SemVer (`X.Y.Z-alpha.N` / `-beta.N`) and mapped to four parts by the template's build (alpha N → X.Y.Z.N, beta N → X.Y.Z.(100+N)), the same mapping as `publish-jellyfin` | session | One version string from the project file to the channel manifest |
+| D10 | 2026-12-26 | Unit tests run on the host in the official .NET 10 SDK container (`scripts/dotnet.sh`); anything with a server runs in the lab | session | No SDK on the host; same arrangement as the SSO fork (its D9) |
+| D11 | 2026-12-26 | Tests use xUnit v3 and NSubstitute | session | Same as the SSO fork, so IceSuite's Jellyfin code shares one test stack |
+| D12 | 2026-12-26 | devkit 1.2.0 shims (`scripts/lab.sh`, `scripts/pii.sh`) instead of copied scripts | session | Suite rule: pin devkit 1.2.0 |
+
+## Action log
+
+### P0 (26 Dec 2026)
+- Repository created locally on `p0/repository`; standards vendored (PII v1.1, Repo Structure v1.1, Token Usage v1.3,
+  VM Lab v1.4); devkit 1.2.0 pinned. Creating `Stealthx3/icesuite-server` is the owner's: parked in the sitting queue.
