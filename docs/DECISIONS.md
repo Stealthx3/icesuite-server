@@ -19,6 +19,7 @@ of 16 Dec 2026: no approval questions), with the owner's veto open.
 | D10 | 2026-12-26 | Unit tests run on the host in the official .NET 10 SDK container (`scripts/dotnet.sh`); anything with a server runs in the lab | session | No SDK on the host; same arrangement as the SSO fork (its D9) |
 | D11 | 2026-12-26 | Tests use xUnit v3 and NSubstitute | session | Same as the SSO fork, so IceSuite's Jellyfin code shares one test stack |
 | D13 | 2026-12-26 | The P1 gate uses the shared Jellyfin 12 and leaves it as it found it: the channel, plug-in and test user it adds are removed and the server restarted; labkit's matrix holds `jf12` for the run | session | The brief names the shared server guest; others' tests must not see the gate's plug-in |
+| D14 | 2026-12-26 | The companion HttpClient never follows redirects (`AllowAutoRedirect = false`); a redirect shows as an unhealthy companion | session (coordinator's review) | The bearer token must never be carried to another address |
 | D12 | 2026-12-26 | devkit 1.2.0 shims (`scripts/lab.sh`, `scripts/pii.sh`) instead of copied scripts | session | Suite rule: pin devkit 1.2.0 |
 
 ## Action log
@@ -31,3 +32,4 @@ of 16 Dec 2026: no approval questions), with the owner's veto open.
 - Template written on `p1/template`. `template/test-template.sh` passes in the official SDK 10 container: pack,
   install, make `IceProbe`, 47/47 tests, version mapping (alpha, beta, and three refused forms), publish.
 - P1 gate passed in the lab, 15/15 (`docs/lab/EVIDENCE-2026-12-26.md`).
+- Companion client hardened: no automatic redirects, two tests (49 in all); stray `.pyc` files untracked, `__pycache__/` ignored.

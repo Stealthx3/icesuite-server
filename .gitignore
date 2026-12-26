@@ -17,3 +17,7 @@ TestResults/
 .vscode/
 .idea/
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc
