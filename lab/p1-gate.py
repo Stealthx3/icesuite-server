@@ -107,8 +107,8 @@ slug = NAME.lower()
     "slug": slug, "name": NAME, "summary": "P1 gate", "homepage": "https://example.invalid/" + slug, "license": "GPL-3.0-or-later",
     "icon": "icons/icetube.svg", "formats": {"jellyfin": {"guid": GUID, "category": "General", "target_abi": "12.0.0.0",
                                                          "image": "icons/icetube-plugin.png", "owner": "Stealthx3"}}}))
-env = dict(os.environ, GIT_AUTHOR_NAME="test", GIT_AUTHOR_EMAIL="test@example.invalid", GIT_COMMITTER_NAME="test",
-           GIT_COMMITTER_EMAIL="test@example.invalid", ICESUITE_REMOTE=str(T / "remote.git"))
+env = dict(os.environ, GIT_AUTHOR_NAME="test", GIT_AUTHOR_EMAIL="test@example.invalid", GIT_COMMITTER_NAME="test",  # pii-scan: allow (reserved .invalid test identity for the throwaway git commits)
+           GIT_COMMITTER_EMAIL="test@example.invalid", ICESUITE_REMOTE=str(T / "remote.git"))  # pii-scan: allow (same)
 sh = functools.partial(subprocess.run, check=True, env=env, capture_output=True, text=True)
 sh(["git", "init", "-q", "--bare", str(T / "remote.git")])
 sh(["git", "init", "-q", "-b", "gh-pages", str(T / "seed")])
@@ -187,7 +187,7 @@ try:
 
     pw = "gate-" + secrets.token_urlsafe(12)
     uname = "icesuite-gate-" + secrets.token_hex(3)
-    _, u = call("POST", "/Users/New", {"Name": uname, "Password": pw}, token=admin, expect=200)
+    _, u = call("POST", "/Users/New", {"Name": uname, "Password": pw}, token=admin, expect=200)  # pii-scan: allow (Jellyfin API path)
     user_id = u["Id"]
     user, _ = sign_in(uname, pw)
     ok("an ordinary (non-administrator) user created and signed in")
