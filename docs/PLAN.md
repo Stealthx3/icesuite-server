@@ -33,6 +33,18 @@ Gate: CI runs in the public repository, and the private repository refuses a pus
 
 ## P4 1.0 (owner releases)
 - [x] Documentation; owner accepted 1.0 (27 Dec, D15)
-- [ ] Template tagged `v1.0.0` (coordinator); the deployment tagged 1.0 locally
+- [x] The deployment tagged `v1.0.0` locally (27 Dec)
+- [x] Template tagged `v1.0.0` on 66ff55d (coordinator, 27 Dec), after the gate below passed (D17, D18)
 - [ ] The template's content through the Jellyfin plug-in channel (later, separate step; D16)
-- [ ] Gate: IceTube's plug-in builds on the template in a trial branch
+- [x] Gate (27 Dec): IceTube's plug-in builds on the template in a trial branch. From 66ff55d with nothing
+      hand-patched: Release build, 0 warnings, 102/102 tests (`Stealthx3/icetube`, branch `trial/server-template-1.0`
+      at 32587f9, `docs/trials/server-template-1.0.md`)
+
+## 1.1 backlog (findings from the P4 trial)
+- [ ] A `--guid` parameter, so a plug-in that already has users keeps its GUID (in `Plugin.cs` and the CI's `guid:`)
+- [ ] A `--minimal` / `--sample false` option that leaves out the companion client, sample controller, scheduled task
+      and their tests
+- [ ] A README line: warnings-as-errors covers the tests too, so package audits (NU1903) and analyzers (CA1416)
+      surface during a port
+- [ ] CI: path filters, and actions pinned by SHA
+- [ ] Root `Directory.Build.props` and `global.json` for a plug-in that isn't the whole repository
