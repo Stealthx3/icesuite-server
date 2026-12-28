@@ -33,6 +33,7 @@ Gate: CI runs in the public repository, and the private repository refuses a pus
 
 ## P4 1.0 (owner releases)
 - [x] Documentation; owner accepted 1.0 (27 Dec, D15)
-- [ ] Template tagged `v1.0.0` (coordinator); the deployment tagged 1.0 locally
+- [x] The deployment tagged `v1.0.0` locally (27 Dec)
+- [ ] Template tagged `v1.0.0` (coordinator), held until the gate below passes (D17)
 - [ ] The template's content through the Jellyfin plug-in channel (later, separate step; D16)
-- [ ] Gate: IceTube's plug-in builds on the template in a trial branch
+- [ ] Gate: IceTube's plug-in builds on the template in a trial branch (the IceTube session runs it)

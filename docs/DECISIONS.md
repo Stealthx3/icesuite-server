@@ -23,6 +23,7 @@ of 16 Dec 2026: no approval questions), with the owner's veto open.
 | D12 | 2026-12-26 | devkit 1.2.0 shims (`scripts/lab.sh`, `scripts/pii.sh`) instead of copied scripts | session | Suite rule: pin devkit 1.2.0 |
 | D15 | 2026-12-27 | 1.0 accepted (P4) and tagging approved: `v1.0.0` on this repository and a local `v1.0.0` on the private deployment; the deployment decisions logged there stand as written. Publishing through the Jellyfin plug-in channel is a later, separate step | **owner** (relayed by the coordinating session) | "Accept, tag both", 27 Dec 2026 |
 | D16 | 2026-12-27 | 1.0.0 is the template package's version (`IceSuite.Jellyfin.Templates.csproj`). The content's `IceSuiteVersion` (`0.1.0-alpha.1`) stays: it is the version a newly made plug-in starts at, and the version CI builds the template's own content at for the test channel | session (owner may veto) | icesuite-release's Jellyfin builds accept only `X.Y.Z-alpha.N` and `X.Y.Z-beta.N`, so a stable plug-in version has no channel yet; a new plug-in should not start at 1.0 |
+| D17 | 2026-12-27 | Hold the template's `v1.0.0` tag until the P4 gate passes: IceTube's plug-in builds on the template in a trial branch. The 1.0.0 package version (merged as 66ff55d) stays; the private deployment's local `v1.0.0` is not affected | **owner** (relayed by the coordinating session) | "Hold for the trial", 27 Dec 2026; the trial had not run |
 
 ## Action log
 
@@ -39,3 +40,5 @@ of 16 Dec 2026: no approval questions), with the owner's veto open.
 ### P4 (27 Dec 2026)
 - Owner accepted 1.0 (D15). `release/1.0.0`: template package 1.0.0, changelog, plan. The coordinator merges it and
   pushes `v1.0.0`.
+- `release/1.0.0` merged as 66ff55d (icesuite-server#1, CI green). The private deployment is tagged `v1.0.0` locally.
+- Owner held this repository's `v1.0.0` for the P4 trial (D17); the coordinator asked the IceTube session to run it.

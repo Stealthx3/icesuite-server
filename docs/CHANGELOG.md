@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.0.0 (2026-12-27)
-First release; the owner accepted it on 27 Dec 2026 (D15).
+First release; the owner accepted it on 27 Dec 2026 (D15). The `v1.0.0` tag waits for the P4 trial (D17).
 - `dotnet new icesuite-jellyfin-plugin` (package `IceSuite.Jellyfin.Templates` 1.0.0) for Jellyfin 12.x on .NET 10:
   settings page with validation, REST controller (one user and one administrator endpoint), companion-container
   link, cache-expiry task, 49 unit tests, the template test, and CI for the made plug-in through icesuite-release.
