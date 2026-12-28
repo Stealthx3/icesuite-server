@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The dotnet new package: `dotnet pack` here, then `dotnet new install <the .nupkg>` (or `dotnet new install ./template`
-       from the repository root). Version: the template's own, independent of the plug-ins it makes. -->
+       from the repository root). Version: the template's own, independent of the plug-ins it makes
+       (a new plug-in still starts at 0.1.0-alpha.1, see D16). -->
   <PropertyGroup>
     <PackageType>Template</PackageType>
     <PackageId>IceSuite.Jellyfin.Templates</PackageId>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>1.0.0</Version>
     <Title>IceSuite Jellyfin plug-in template</Title>
     <Authors>IceSuite</Authors>
     <Description>dotnet new icesuite-jellyfin-plugin: an IceSuite plug-in for Jellyfin 12.x on .NET 10.</Description>

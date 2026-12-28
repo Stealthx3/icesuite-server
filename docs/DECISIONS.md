@@ -21,6 +21,8 @@ of 16 Dec 2026: no approval questions), with the owner's veto open.
 | D13 | 2026-12-26 | The P1 gate uses the shared Jellyfin 12 and leaves it as it found it: the channel, plug-in and test user it adds are removed and the server restarted; labkit's matrix holds `jf12` for the run | session | The brief names the shared server guest; others' tests must not see the gate's plug-in |
 | D14 | 2026-12-26 | The companion HttpClient never follows redirects (`AllowAutoRedirect = false`); a redirect shows as an unhealthy companion | session (coordinator's review) | The bearer token must never be carried to another address |
 | D12 | 2026-12-26 | devkit 1.2.0 shims (`scripts/lab.sh`, `scripts/pii.sh`) instead of copied scripts | session | Suite rule: pin devkit 1.2.0 |
+| D15 | 2026-12-27 | 1.0 accepted (P4) and tagging approved: `v1.0.0` on this repository and a local `v1.0.0` on the private deployment; the deployment decisions logged there stand as written. Publishing through the Jellyfin plug-in channel is a later, separate step | **owner** (relayed by the coordinating session) | "Accept, tag both", 27 Dec 2026 |
+| D16 | 2026-12-27 | 1.0.0 is the template package's version (`IceSuite.Jellyfin.Templates.csproj`). The content's `IceSuiteVersion` (`0.1.0-alpha.1`) stays: it is the version a newly made plug-in starts at, and the version CI builds the template's own content at for the test channel | session (owner may veto) | icesuite-release's Jellyfin builds accept only `X.Y.Z-alpha.N` and `X.Y.Z-beta.N`, so a stable plug-in version has no channel yet; a new plug-in should not start at 1.0 |
 
 ## Action log
 
@@ -33,3 +35,7 @@ of 16 Dec 2026: no approval questions), with the owner's veto open.
   install, make `IceProbe`, 47/47 tests, version mapping (alpha, beta, and three refused forms), publish.
 - P1 gate passed in the lab, 15/15 (`docs/lab/EVIDENCE-2026-12-26.md`).
 - Companion client hardened: no automatic redirects, two tests (49 in all); stray `.pyc` files untracked, `__pycache__/` ignored.
+
+### P4 (27 Dec 2026)
+- Owner accepted 1.0 (D15). `release/1.0.0`: template package 1.0.0, changelog, plan. The coordinator merges it and
+  pushes `v1.0.0`.
