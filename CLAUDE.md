@@ -11,7 +11,7 @@ never mentioned by path, host or domain here.
   `Stealthx3/icesuite-server` exists on GitHub.
 - Owner-only steps (repositories, tags, releases, gates) go to the suite's sitting queue.
 - Reversible choices go ahead and are logged in `docs/DECISIONS.md` with the owner's veto open.
-- Commits end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`; never push from a session.
+- Commits end with `Co-Authored-By: Claude Code <noreply@anthropic.com>`; never push from a session.
 - Jellyfin 12.x only, .NET 10.
 
 ## Standards (vendored in `docs/standards/`)
